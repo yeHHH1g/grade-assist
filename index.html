@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grade Assist v2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              inter: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                500: '#14b8a6',
+                600: '#0d9488',
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 font-inter">
+    <header class="bg-white/80 backdrop-blur border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-500 to-emerald-400"></div>
+          <div>
+            <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Grade Assist v2</p>
+            <h1 class="text-lg font-semibold">Grade Smarter</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <a
+            href="app.html"
+            class="px-4 py-2 rounded-full bg-brand-600 text-white font-medium shadow"
+            aria-label="Open Grade Assist app"
+            >Launch App</a
+          >
+          <button
+            class="px-4 py-2 rounded-full border border-slate-300 text-slate-700 font-medium"
+            aria-label="Request a demo"
+          >
+            Request Demo
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 py-20 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] items-center">
+          <div class="space-y-6">
+            <p class="text-sm font-semibold text-brand-600 uppercase tracking-[0.3em]">AI grading co-pilot</p>
+            <h2 class="text-4xl md:text-5xl font-bold leading-tight">
+              Grade Smarter, Not Harder
+            </h2>
+            <p class="text-lg text-slate-600">
+              Grade Assist v2 turns rubrics into fast, fair, and FERPA-friendly feedback. Keep your
+              workflow transparent while letting AI handle the heavy lifting.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a
+                href="app.html"
+                class="px-6 py-3 rounded-full bg-brand-600 text-white font-semibold shadow"
+                aria-label="Start grading"
+                >Start Grading</a
+              >
+              <button
+                class="px-6 py-3 rounded-full border border-slate-300 text-slate-700 font-semibold"
+                aria-label="View pricing"
+              >
+                View Pricing
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-6 text-sm text-slate-500">
+              <span>Trusted by 1,200+ instructors</span>
+              <span>Built for K-12 &amp; higher ed</span>
+            </div>
+          </div>
+          <div class="bg-gradient-to-br from-emerald-100 via-teal-50 to-white p-6 rounded-3xl border border-emerald-100 shadow-lg">
+            <div class="bg-white rounded-2xl p-6 shadow-inner">
+              <p class="text-sm text-slate-500">Latest grading run</p>
+              <h3 class="text-2xl font-semibold mt-2">A- / 92%</h3>
+              <p class="text-slate-600 mt-3">
+                "Strong thesis and evidence. Next time, strengthen transitions between
+                paragraphs."
+              </p>
+              <div class="mt-6 flex items-center justify-between text-sm text-slate-500">
+                <span>Time saved</span>
+                <span class="font-semibold text-slate-700">18 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="max-w-6xl mx-auto px-6 py-16">
+        <div class="flex items-end justify-between flex-wrap gap-4">
+          <div>
+            <p class="text-sm font-semibold text-brand-600 uppercase tracking-[0.3em]">Features</p>
+            <h3 class="text-3xl font-bold">Everything you need to grade with confidence</h3>
+          </div>
+          <a
+            href="app.html"
+            class="text-brand-600 font-semibold"
+            aria-label="Open Grade Assist app"
+            >See it in action →</a
+          >
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <h4 class="font-semibold text-lg">AI grading</h4>
+            <p class="text-slate-600 mt-2">Rubric-aligned scoring with consistent reasoning.</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <h4 class="font-semibold text-lg">FERPA friendly</h4>
+            <p class="text-slate-600 mt-2">Local history storage and privacy-first controls.</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <h4 class="font-semibold text-lg">Rubric templates</h4>
+            <p class="text-slate-600 mt-2">Start with proven templates or customize instantly.</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <h4 class="font-semibold text-lg">History tracking</h4>
+            <p class="text-slate-600 mt-2">Search past gradings and export insights.</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <h4 class="font-semibold text-lg">Copy to clipboard</h4>
+            <p class="text-slate-600 mt-2">Share clean, formatted feedback in one click.</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <h4 class="font-semibold text-lg">Dark / light mode</h4>
+            <p class="text-slate-600 mt-2">Comfortable grading at any hour.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-slate-900 text-white">
+        <div class="max-w-6xl mx-auto px-6 py-16">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <p class="text-sm font-semibold text-emerald-300 uppercase tracking-[0.3em]">Pricing</p>
+              <h3 class="text-3xl font-bold">Start free, scale when you need managed AI</h3>
+            </div>
+            <p class="text-slate-300 max-w-md">
+              Choose BYOAI for full control or let us handle hosting and compliance.
+            </p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6 mt-10">
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6">
+              <h4 class="text-xl font-semibold">Free / BYOAI</h4>
+              <p class="text-4xl font-bold mt-3">$0</p>
+              <ul class="mt-4 space-y-2 text-slate-300">
+                <li>Bring your own API key</li>
+                <li>Unlimited rubric templates</li>
+                <li>Local history storage</li>
+              </ul>
+              <a
+                href="app.html"
+                class="mt-6 inline-block px-5 py-2 rounded-full bg-white text-slate-900 font-semibold"
+                aria-label="Start with free plan"
+                >Get Started</a
+              >
+            </div>
+            <div class="bg-gradient-to-br from-emerald-400/20 to-brand-500/40 border border-emerald-400/40 rounded-2xl p-6">
+              <h4 class="text-xl font-semibold">Managed</h4>
+              <p class="text-4xl font-bold mt-3">$9.99</p>
+              <ul class="mt-4 space-y-2 text-slate-100">
+                <li>Hosted AI credits</li>
+                <li>Team analytics dashboard</li>
+                <li>Priority support</li>
+              </ul>
+              <button
+                class="mt-6 inline-block px-5 py-2 rounded-full bg-brand-600 text-white font-semibold"
+                aria-label="Upgrade to managed plan"
+              >
+                Upgrade
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="max-w-6xl mx-auto px-6 py-16">
+        <p class="text-sm font-semibold text-brand-600 uppercase tracking-[0.3em]">Testimonials</p>
+        <h3 class="text-3xl font-bold mt-2">Loved by instructors</h3>
+        <div class="grid md:grid-cols-3 gap-6 mt-8">
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <p class="text-slate-600">"The rubric breakdown is incredibly consistent. I can grade twice as fast."</p>
+            <p class="mt-4 font-semibold">Dr. Lena Ortiz</p>
+            <p class="text-sm text-slate-500">Composition Instructor</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <p class="text-slate-600">"Our department finally has aligned feedback across sections."</p>
+            <p class="mt-4 font-semibold">Marcus Lee</p>
+            <p class="text-sm text-slate-500">Adjunct Faculty</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <p class="text-slate-600">"Students appreciate the clarity and I love the time saved."</p>
+            <p class="mt-4 font-semibold">Priya Shah</p>
+            <p class="text-sm text-slate-500">High School English</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white border-t border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 py-16">
+          <p class="text-sm font-semibold text-brand-600 uppercase tracking-[0.3em]">FAQ</p>
+          <h3 class="text-3xl font-bold mt-2">Answers to common questions</h3>
+          <div class="grid md:grid-cols-2 gap-8 mt-8">
+            <div>
+              <h4 class="font-semibold">Can I use my own rubric?</h4>
+              <p class="text-slate-600 mt-2">Yes. Start with templates or paste a custom rubric anytime.</p>
+            </div>
+            <div>
+              <h4 class="font-semibold">Is student data stored?</h4>
+              <p class="text-slate-600 mt-2">Only in your browser. You control history and exports.</p>
+            </div>
+            <div>
+              <h4 class="font-semibold">Does it work offline?</h4>
+              <p class="text-slate-600 mt-2">You can draft rubrics offline; grading requires an API call.</p>
+            </div>
+            <div>
+              <h4 class="font-semibold">What about accessibility?</h4>
+              <p class="text-slate-600 mt-2">Grade Assist includes keyboard navigation and ARIA labels.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-300">
+      <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <p>© 2026 Grade Assist. Built for modern educators.</p>
+        <div class="flex gap-4">
+          <a href="app.html" class="hover:text-white" aria-label="Launch app">App</a>
+          <a href="#" class="hover:text-white" aria-label="Privacy policy">Privacy</a>
+          <a href="#" class="hover:text-white" aria-label="Support">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

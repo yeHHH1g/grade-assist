@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grade Assist v2 - App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              inter: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                500: '#14b8a6',
+                600: '#0d9488',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --muted: #e2e8f0;
+        --text: #0f172a;
+        --subtext: #475569;
+        --accent: #14b8a6;
+        --accent-strong: #0d9488;
+        --shadow: rgba(15, 23, 42, 0.08);
+      }
+      [data-theme='dark'] {
+        --bg: #0f172a;
+        --surface: #111827;
+        --muted: #1e293b;
+        --text: #f8fafc;
+        --subtext: #cbd5f5;
+        --accent: #14b8a6;
+        --accent-strong: #10b981;
+        --shadow: rgba(15, 23, 42, 0.4);
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+      }
+      .surface {
+        background: var(--surface);
+        border-color: var(--muted);
+        box-shadow: 0 10px 30px var(--shadow);
+      }
+      .sidebar {
+        background: var(--surface);
+        border-color: var(--muted);
+      }
+      .subtext {
+        color: var(--subtext);
+      }
+      .accent {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body class="font-inter" data-theme="light">
+    <div class="min-h-screen flex">
+      <aside class="sidebar w-80 border-r px-6 py-6 space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.3em] subtext">Grade Assist v2</p>
+            <h1 class="text-lg font-semibold">Grading Studio</h1>
+          </div>
+          <a href="index.html" class="text-sm subtext" aria-label="Back to landing page">Home</a>
+        </div>
+
+        <div class="space-y-3">
+          <label class="text-sm font-semibold" for="apiKey">API Key</label>
+          <input
+            id="apiKey"
+            type="password"
+            placeholder="sk-..."
+            class="w-full rounded-xl border px-3 py-2"
+            aria-label="API key"
+          />
+          <button
+            id="saveKey"
+            class="w-full rounded-xl bg-brand-600 text-white font-semibold py-2"
+            aria-label="Save API key"
+          >
+            Save Key
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <label class="text-sm font-semibold" for="demoSelect">Demo Selector</label>
+          <select id="demoSelect" class="w-full rounded-xl border px-3 py-2" aria-label="Demo selector">
+            <option value="">Choose a demo</option>
+            <option value="strong-essay">Strong Essay (A-)</option>
+            <option value="mediocre-discussion">Mediocre Discussion (C+)</option>
+            <option value="weak-short-answer">Weak Short Answer (52%)</option>
+          </select>
+          <button
+            id="loadDemo"
+            class="w-full rounded-xl border border-slate-300 py-2 font-semibold"
+            aria-label="Load demo"
+          >
+            Load Demo
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <label class="text-sm font-semibold" for="modelSelect">Model</label>
+          <select id="modelSelect" class="w-full rounded-xl border px-3 py-2" aria-label="Model selector">
+            <option value="gpt-4o">gpt-4o</option>
+            <option value="gpt-4o-mini">gpt-4o-mini</option>
+            <option value="gpt-4-turbo">gpt-4-turbo</option>
+          </select>
+        </div>
+
+        <div class="space-y-3">
+          <button
+            id="toggleTheme"
+            class="w-full rounded-xl border border-slate-300 py-2 font-semibold"
+            aria-label="Toggle dark mode"
+          >
+            Toggle Dark Mode
+          </button>
+          <button
+            id="toggleHistory"
+            class="w-full rounded-xl border border-slate-300 py-2 font-semibold"
+            aria-label="Toggle history sidebar"
+          >
+            Toggle History
+          </button>
+          <button
+            id="openSettings"
+            class="w-full rounded-xl border border-slate-300 py-2 font-semibold"
+            aria-label="Open settings"
+          >
+            Settings
+          </button>
+        </div>
+
+        <div class="surface border rounded-2xl p-4">
+          <h2 class="text-sm font-semibold">Stats</h2>
+          <div class="mt-3 space-y-2 text-sm">
+            <div class="flex items-center justify-between">
+              <span class="subtext">Total graded</span>
+              <span id="statTotal" class="font-semibold">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="subtext">This week</span>
+              <span id="statWeek" class="font-semibold">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="subtext">Time saved</span>
+              <span id="statSaved" class="font-semibold">0 min</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="flex-1 px-8 py-8">
+        <div class="max-w-4xl space-y-8">
+          <div class="surface border rounded-3xl p-6">
+            <h2 class="text-xl font-semibold">Rubric &amp; Inputs</h2>
+            <div class="grid md:grid-cols-2 gap-6 mt-4">
+              <div class="space-y-3">
+                <label class="text-sm font-semibold" for="templateSelect">Rubric Template</label>
+                <select id="templateSelect" class="w-full rounded-xl border px-3 py-2" aria-label="Rubric template selector">
+                  <option value="">Select a template</option>
+                  <option value="five-paragraph-essay">Five Paragraph Essay</option>
+                  <option value="research-paper">Research Paper</option>
+                  <option value="discussion-post">Discussion Post</option>
+                  <option value="lab-report">Lab Report</option>
+                  <option value="short-answer">Short Answer</option>
+                </select>
+              </div>
+              <div class="space-y-3">
+                <label class="text-sm font-semibold" for="gradeScale">Grade Scale</label>
+                <select id="gradeScale" class="w-full rounded-xl border px-3 py-2" aria-label="Grade scale selector">
+                  <option value="letter">Letter</option>
+                  <option value="percentage">Percentage</option>
+                  <option value="pass-fail">Pass / Fail</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+              <div class="space-y-3">
+                <label class="text-sm font-semibold" for="feedbackTone">Feedback Tone</label>
+                <select id="feedbackTone" class="w-full rounded-xl border px-3 py-2" aria-label="Feedback tone selector">
+                  <option value="encouraging">Encouraging</option>
+                  <option value="balanced">Balanced</option>
+                  <option value="direct">Direct</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-6 space-y-4">
+              <div>
+                <label class="text-sm font-semibold" for="customRubric">Custom Rubric</label>
+                <textarea
+                  id="customRubric"
+                  rows="5"
+                  class="w-full rounded-2xl border px-4 py-3"
+                  placeholder="Paste or edit your rubric criteria..."
+                  aria-label="Custom rubric"
+                ></textarea>
+              </div>
+              <div>
+                <label class="text-sm font-semibold" for="studentWork">Student Work</label>
+                <textarea
+                  id="studentWork"
+                  rows="8"
+                  class="w-full rounded-2xl border px-4 py-3"
+                  placeholder="Paste student work here..."
+                  aria-label="Student work"
+                ></textarea>
+              </div>
+              <button
+                id="gradeButton"
+                class="w-full rounded-2xl bg-brand-600 text-white font-semibold py-3"
+                aria-label="Grade student work"
+              >
+                Grade It
+              </button>
+            </div>
+          </div>
+
+          <div class="surface border rounded-3xl p-6" id="resultsSection">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-semibold">Results</h2>
+              <button
+                id="copyResults"
+                class="rounded-xl border border-slate-300 px-4 py-2 font-semibold"
+                aria-label="Copy results to clipboard"
+              >
+                Copy Feedback
+              </button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 mt-4">
+              <div class="surface border rounded-2xl p-4">
+                <p class="text-sm subtext">Overall Grade</p>
+                <p id="overallGrade" class="text-3xl font-bold">—</p>
+                <p id="overallSummary" class="text-sm subtext mt-2">Run a grading to see the summary.</p>
+              </div>
+              <div class="surface border rounded-2xl p-4">
+                <p class="text-sm subtext">Rubric Breakdown</p>
+                <div id="rubricBreakdown" class="mt-3 space-y-2 text-sm"></div>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 mt-6">
+              <div class="surface border rounded-2xl p-4">
+                <p class="text-sm subtext">Strengths</p>
+                <ul id="strengthsList" class="mt-3 space-y-2 text-sm"></ul>
+              </div>
+              <div class="surface border rounded-2xl p-4">
+                <p class="text-sm subtext">Improvements</p>
+                <ul id="improvementsList" class="mt-3 space-y-2 text-sm"></ul>
+              </div>
+            </div>
+            <div class="surface border rounded-2xl p-4 mt-6">
+              <p class="text-sm subtext">Detailed Comments</p>
+              <div id="detailedComments" class="mt-3 text-sm"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside
+        id="historyPanel"
+        class="fixed right-0 top-0 h-full w-96 translate-x-full transition-transform sidebar border-l px-6 py-6 space-y-4"
+        aria-label="History sidebar"
+      >
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold">History</h2>
+          <button id="closeHistory" class="text-sm subtext" aria-label="Close history">Close</button>
+        </div>
+        <input
+          id="historySearch"
+          type="text"
+          placeholder="Search history..."
+          class="w-full rounded-xl border px-3 py-2"
+          aria-label="Search history"
+        />
+        <div id="historyList" class="space-y-3 overflow-y-auto max-h-[60vh]"></div>
+        <div class="space-y-2">
+          <button
+            id="clearHistory"
+            class="w-full rounded-xl border border-slate-300 py-2 font-semibold"
+            aria-label="Clear history"
+          >
+            Clear All
+          </button>
+          <button
+            id="exportHistory"
+            class="w-full rounded-xl bg-brand-600 text-white font-semibold py-2"
+            aria-label="Export history as JSON"
+          >
+            Export JSON
+          </button>
+        </div>
+      </aside>
+
+      <div
+        id="settingsModal"
+        class="fixed inset-0 bg-slate-900/40 hidden items-center justify-center"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Settings dialog"
+      >
+        <div class="surface border rounded-2xl p-6 w-full max-w-lg">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold">Settings</h2>
+            <button id="closeSettings" class="text-sm subtext" aria-label="Close settings">Close</button>
+          </div>
+          <div class="mt-4 space-y-3 text-sm">
+            <p class="subtext">Configure defaults for future grading runs.</p>
+            <div class="flex items-center justify-between">
+              <span>Remember API key</span>
+              <span class="font-semibold">On</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Auto-save history</span>
+              <span class="font-semibold">On</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Notifications</span>
+              <span class="font-semibold">Toasts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toastContainer" class="fixed bottom-6 left-6 space-y-3 z-50"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
